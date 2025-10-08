@@ -1,0 +1,7 @@
+- name: Expand the environment
+  hosts: webservers
+  vars_files:
+    - ../vars/default.yml
+  tasks:
+    - name: Copy code to remote server
+      ansible.builtin.include_tasks: ../tasks/sync_code.yml
